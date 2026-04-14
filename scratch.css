@@ -1,0 +1,282 @@
+/* =====================================================
+   scratch.css — Custom stylesheet for George Mathison's
+   Golf Passion Page (no Bootstrap)
+   ===================================================== */
+
+/* --- 1. GLOBAL / BODY -------------------------------- */
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-color: #0d1f0d;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(45, 106, 79, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(82, 183, 136, 0.12) 0%, transparent 50%);
+  color: #e8f5eb;
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+}
+
+/* --- 2. PAGE HEADER ---------------------------------- */
+.page-header {
+  background: linear-gradient(180deg, #000000 0%, #0d1f0d 40%, #1a4731 100%);
+  text-align: center;
+  padding: 70px 20px 50px;
+  border-bottom: 3px solid #2d6a4f;
+}
+
+.page-header h1 {
+  font-family: 'Trebuchet MS', 'Arial Narrow', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #95d5b2;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 20px rgba(82, 183, 136, 0.4);
+}
+
+.page-header p {
+  font-size: 1.15rem;
+  color: #b7e4c7;
+  font-style: italic;
+  margin: 0;
+}
+
+/* --- 3. NAVIGATION BAR ------------------------------- */
+.site-nav {
+  background: rgba(0, 0, 0, 0.85);
+  padding: 14px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  border-bottom: 1px solid #2d6a4f;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-nav a {
+  color: #95d5b2;
+  text-decoration: none;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  border: 1px solid #2d6a4f;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.site-nav a:hover {
+  background: #2d6a4f;
+  color: #ffffff;
+}
+
+/* --- 4. MAIN CONTENT WRAPPER (div) ------------------- */
+.content-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* --- 5. CONTENT SECTIONS (div) ----------------------- */
+.content-section {
+  background: rgba(26, 71, 49, 0.25);
+  border: 1px solid #2d6a4f;
+  border-radius: 10px;
+  padding: 36px 40px;
+  margin-bottom: 40px;
+}
+
+.content-section h2 {
+  font-family: 'Trebuchet MS', 'Arial Narrow', sans-serif;
+  font-size: 1.7rem;
+  color: #95d5b2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 2px solid #2d6a4f;
+  padding-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.content-section h3 {
+  font-family: 'Trebuchet MS', sans-serif;
+  color: #b7e4c7;
+  font-size: 1.2rem;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.content-section p {
+  color: #d8f3dc;
+  font-size: 1rem;
+}
+
+/* --- 6. SIDEBAR / INFO BOX (div) --------------------- */
+.sidebar-box {
+  background: rgba(0, 0, 0, 0.4);
+  border-left: 4px solid #52b788;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+  color: #d8f3dc;
+  font-size: 0.95rem;
+}
+
+.sidebar-box strong {
+  color: #95d5b2;
+}
+
+/* --- 7. ANCHOR HEADINGS ------------------------------ */
+.anchor-target {
+  scroll-margin-top: 70px;
+}
+
+/* --- 8. IMAGES --------------------------------------- */
+.golf-img {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 10px;
+  border: 3px solid #2d6a4f;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+}
+
+.img-caption {
+  text-align: center;
+  font-style: italic;
+  color: #74c69d;
+  font-size: 0.88rem;
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+
+/* --- 9. LISTS ---------------------------------------- */
+.outer-list {
+  color: #d8f3dc;
+  padding-left: 24px;
+}
+
+.outer-list > li {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.inner-list {
+  list-style-type: disc;
+  color: #b7e4c7;
+  padding-left: 24px;
+  margin-top: 8px;
+}
+
+.inner-list li {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+/* --- 10. VIDEO CONTAINER ----------------------------- */
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 3px solid #2d6a4f;
+  box-shadow: 0 6px 30px rgba(0,0,0,.5);
+  margin: 20px 0;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+/* --- 11. TABLEAU CONTAINER --------------------------- */
+.tableau-container {
+  width: 100%;
+  min-height: 600px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #2d6a4f;
+  box-shadow: 0 6px 30px rgba(0,0,0,.5);
+  background: #fff;
+}
+
+/* --- 12. QUICK FACTS GRID ---------------------------- */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.fact-card {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #52b788;
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  color: #d8f3dc;
+}
+
+.fact-card .fact-number {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #95d5b2;
+  font-family: 'Trebuchet MS', sans-serif;
+  line-height: 1;
+}
+
+.fact-card .fact-label {
+  font-size: 0.82rem;
+  color: #74c69d;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- 13. CTA BUTTON ---------------------------------- */
+.cta-button {
+  display: inline-block;
+  background: #2d6a4f;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 13px 32px;
+  border-radius: 6px;
+  border: 2px solid #52b788;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 8px;
+}
+
+.cta-button:hover {
+  background: #52b788;
+  color: #0d1f0d;
+  transform: translateY(-2px);
+}
+
+/* --- 14. FOOTER -------------------------------------- */
+.page-footer {
+  text-align: center;
+  padding: 24px;
+  background: #000000;
+  color: #52b788;
+  font-size: 0.85rem;
+  border-top: 2px solid #1a4731;
+  font-family: 'Trebuchet MS', sans-serif;
+}
+
+/* --- 15. RESPONSIVE ---------------------------------- */
+@media (max-width: 600px) {
+  .page-header h1 { font-size: 2rem; }
+  .content-section { padding: 24px 20px; }
+}

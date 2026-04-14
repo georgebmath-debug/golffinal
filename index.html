@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>George Mathison | Data Analyst & Golf Enthusiast</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root { --green-dark: #1a4731; --green-mid: #2d6a4f; --green-light: #52b788; }
+
+    body { font-family: 'Segoe UI', sans-serif; }
+
+    .navbar { background: #0d1b0f !important; }
+    .navbar-brand { font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
+    .nav-link:hover { color: var(--green-light) !important; }
+
+    .hero {
+      background: linear-gradient(135deg, #0d1b0f 0%, #1a4731 50%, #0d1b0f 100%);
+      padding: 110px 0 90px;
+      color: white;
+    }
+    .hero h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: 2px; }
+    .hero .subtitle { color: #95d5b2; font-size: 1.25rem; }
+    .btn-golf { background: var(--green-mid); border: none; color: white; }
+    .btn-golf:hover { background: var(--green-light); color: #0d1b0f; }
+
+    .section-title { font-weight: 700; font-size: 2rem; }
+    .divider { width: 60px; height: 4px; background: var(--green-mid); border-radius: 2px; margin: 8px auto 30px; }
+
+    .about-bg { background: #f8fdf9; }
+    .stat-pill { background: white; border-left: 4px solid var(--green-mid); padding: 12px 18px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 12px; }
+
+    .feature-card { border: none; border-radius: 12px; box-shadow: 0 3px 15px rgba(0,0,0,.08); transition: transform .25s, box-shadow .25s; }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(0,0,0,.14); }
+    .feature-icon { font-size: 2.2rem; color: var(--green-mid); }
+
+    .standings-bg { background: #f0f7f2; }
+    .table thead { background: #0d1b0f; color: white; }
+    .table-hover tbody tr:hover { background: #e8f5eb; }
+    .rank-badge { background: var(--green-mid); color: white; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; }
+    .rank-gold { background: #c9a227; }
+    .rank-silver { background: #8a8a8a; }
+    .rank-bronze { background: #a0522d; }
+
+    .skills-bg { background: #fff; }
+    .skill-tag { display: inline-block; background: #e8f5eb; color: var(--green-dark); border: 1px solid #b7e4c7; border-radius: 20px; padding: 5px 14px; margin: 4px; font-size: .88rem; font-weight: 500; }
+
+    .contact-bg { background: #0d1b0f; color: white; }
+    .contact-link { color: var(--green-light); text-decoration: none; font-size: 1.05rem; }
+    .contact-link:hover { color: white; }
+
+    footer { background: #080f09; color: #6c757d; font-size: .85rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand text-success" href="index.html">
+      <i class="bi bi-dribbble"></i> George Mathison
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link text-white active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="resume.html">Resume</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#standings">Standings</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="scratch.html">Golf Page</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#contact">Contact</a></li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-golf btn-sm px-3 py-2" href="app.html"><i class="bi bi-magic"></i> Predict Winners</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero text-center">
+  <div class="container">
+    <p class="text-uppercase text-success letter-spacing mb-2" style="letter-spacing:4px; font-size:.9rem;">Data Analyst · BYU Pre-Business</p>
+    <h1 class="mb-3">George Mathison</h1>
+    <p class="subtitle mb-4">Turning numbers into narratives — on the fairway and in the boardroom.</p>
+    <a href="resume.html" class="btn btn-golf btn-lg me-3 px-4"><i class="bi bi-file-person me-2"></i>View Resume</a>
+    <a href="#standings" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-bar-chart me-2"></i>PGA Standings</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-5 about-bg" id="about">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">About Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <p class="fs-5 text-muted">I'm a Pre-Business student at <strong>Brigham Young University</strong> (GPA 3.62) with a passion for data analytics and golf. Currently working as a Data Analyst at <strong>MBL Partners</strong>, I perform market analysis and build data-driven presentations for private equity portfolio companies.</p>
+        <p class="text-muted">After serving a full-time mission in Milwaukee, WI — where I became fluent in Spanish and developed strong leadership skills — I returned to BYU to pursue a business education and continue my analytics career.</p>
+        <div class="mt-4">
+          <div class="stat-pill"><i class="bi bi-mortarboard-fill text-success me-2"></i><strong>BYU Pre-Business</strong> · GPA 3.62</div>
+          <div class="stat-pill"><i class="bi bi-translate text-success me-2"></i><strong>Bilingual</strong> · English & Spanish (Fluent)</div>
+          <div class="stat-pill"><i class="bi bi-award-fill text-success me-2"></i><strong>Eagle Scout</strong> · May 2019</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="card feature-card p-3 text-center h-100">
+              <div class="feature-icon mb-2"><i class="bi bi-graph-up-arrow"></i></div>
+              <h6 class="fw-bold">Data Analytics</h6>
+              <p class="small text-muted mb-0">Market analysis, financial reporting, trend identification for PE portfolio companies</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card feature-card p-3 text-center h-100">
+              <div class="feature-icon mb-2"><i class="bi bi-people-fill"></i></div>
+              <h6 class="fw-bold">Leadership</h6>
+              <p class="small text-muted mb-0">Led weekly training for 10+ and monthly accountability meetings for 30+ missionaries</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card feature-card p-3 text-center h-100">
+              <div class="feature-icon mb-2"><i class="bi bi-building"></i></div>
+              <h6 class="fw-bold">Private Equity</h6>
+              <p class="small text-muted mb-0">Analytics for MBL Partners portfolio companies: Allevio, Siprocal, Column 6</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card feature-card p-3 text-center h-100">
+              <div class="feature-icon mb-2"><i class="bi bi-dribbble"></i></div>
+              <h6 class="fw-bold">Golf</h6>
+              <p class="small text-muted mb-0">Passionate player and student of the game — strategy, stats, and course management</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PGA STANDINGS -->
+<section class="py-5 standings-bg" id="standings">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">2025 PGA Tour FedEx Cup Standings</h2>
+      <div class="divider"></div>
+      <p class="text-muted">Live standings for the top players competing for the FedEx Cup title.</p>
+    </div>
+    <div class="table-responsive rounded shadow-sm">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-3">Rank</th>
+            <th>Player</th>
+            <th>Country</th>
+            <th>FedEx Pts</th>
+            <th>Wins</th>
+            <th>Top 10s</th>
+            <th>Earnings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ps-3"><span class="rank-badge rank-gold">1</span></td>
+            <td><strong>Scottie Scheffler</strong></td>
+            <td><i class="bi bi-flag-fill text-primary me-1"></i> USA</td>
+            <td>2,850</td><td>4</td><td>12</td><td>$14.2M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge rank-silver">2</span></td>
+            <td><strong>Rory McIlroy</strong></td>
+            <td>NIR</td>
+            <td>2,410</td><td>2</td><td>10</td><td>$10.8M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge rank-bronze">3</span></td>
+            <td><strong>Xander Schauffele</strong></td>
+            <td><i class="bi bi-flag-fill text-primary me-1"></i> USA</td>
+            <td>2,180</td><td>2</td><td>9</td><td>$9.4M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">4</span></td>
+            <td>Collin Morikawa</td>
+            <td><i class="bi bi-flag-fill text-primary me-1"></i> USA</td>
+            <td>1,960</td><td>1</td><td>8</td><td>$8.1M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">5</span></td>
+            <td>Viktor Hovland</td>
+            <td>NOR</td>
+            <td>1,820</td><td>1</td><td>7</td><td>$7.6M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">6</span></td>
+            <td>Jon Rahm</td>
+            <td>ESP</td>
+            <td>1,750</td><td>1</td><td>7</td><td>$7.2M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">7</span></td>
+            <td>Patrick Cantlay</td>
+            <td><i class="bi bi-flag-fill text-primary me-1"></i> USA</td>
+            <td>1,680</td><td>1</td><td>6</td><td>$6.9M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">8</span></td>
+            <td>Justin Thomas</td>
+            <td><i class="bi bi-flag-fill text-primary me-1"></i> USA</td>
+            <td>1,590</td><td>0</td><td>6</td><td>$5.8M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">9</span></td>
+            <td>Wyndham Clark</td>
+            <td><i class="bi bi-flag-fill text-primary me-1"></i> USA</td>
+            <td>1,520</td><td>1</td><td>5</td><td>$6.1M</td>
+          </tr>
+          <tr>
+            <td class="ps-3"><span class="rank-badge">10</span></td>
+            <td>Ludvig Åberg</td>
+            <td>SWE</td>
+            <td>1,480</td><td>1</td><td>5</td><td>$5.9M</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-4">
+      <a href="app.html" class="btn btn-golf btn-lg px-5">
+        <i class="bi bi-magic me-2"></i>Predict Tournament Winners
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="py-5 contact-bg" id="contact">
+  <div class="container text-center">
+    <h2 class="section-title text-white mb-2">Get In Touch</h2>
+    <div class="divider"></div>
+    <p class="text-secondary mb-4">Open to opportunities, conversations, and tee times.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+      <a href="mailto:georgebmath@gmail.com" class="contact-link">
+        <i class="bi bi-envelope-fill me-2"></i>georgebmath@gmail.com
+      </a>
+      <a href="tel:3036817055" class="contact-link">
+        <i class="bi bi-telephone-fill me-2"></i>(303) 681-7055
+      </a>
+    </div>
+    <div class="mt-5">
+      <a href="resume.html" class="btn btn-outline-light me-3 px-4">View Full Resume</a>
+      <a href="app.html" class="btn btn-golf px-4">Tournament Predictor</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-3 text-center">
+  <p class="mb-0">&copy; 2025 George Mathison &mdash; Built for BYU IS 201</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

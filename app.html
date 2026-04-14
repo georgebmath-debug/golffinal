@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golf Tournament Predictor | George Mathison</title>
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a1a0a;
+      --bg2: #0f240f;
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --green-bright: #95d5b2;
+      --text: #e8f5eb;
+      --text-dim: #b7e4c7;
+      --gold: #ffd700;
+      --silver: #c0c0c0;
+      --bronze: #cd7f32;
+      --card: rgba(26, 71, 49, 0.3);
+      --border: #2d6a4f;
+      --red: #e63946;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      background: rgba(0,0,0,0.9);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-bright);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: white; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      background: linear-gradient(135deg, #000 0%, #0f240f 50%, #1a4731 100%);
+      text-align: center;
+      padding: 50px 20px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--green-bright);
+      letter-spacing: 2px;
+    }
+    .hero p { color: var(--text-dim); margin-top: 8px; font-size: 1rem; }
+
+    /* ===================== LAYOUT ===================== */
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 768px) {
+      .app-container { grid-template-columns: 1fr; }
+    }
+
+    /* ===================== PANELS ===================== */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .panel h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--green-bright);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* ===================== TOURNAMENT SELECTOR ===================== */
+    .tournament-card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tournament-card:hover { border-color: var(--green-light); background: rgba(45,106,79,0.2); }
+    .tournament-card.active { border-color: var(--green-bright); background: rgba(82,183,136,0.15); }
+    .t-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .t-meta { font-size: 0.78rem; color: var(--text-dim); margin-top: 3px; }
+    .t-purse { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin-top: 3px; }
+
+    /* ===================== MAIN RIGHT PANEL ===================== */
+    .right-column { display: flex; flex-direction: column; gap: 24px; }
+
+    /* ===================== FIELD TABLE ===================== */
+    .field-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .field-table th {
+      background: rgba(0,0,0,0.5);
+      color: var(--green-bright);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.72rem;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .field-table td { padding: 10px 12px; border-bottom: 1px solid rgba(45,106,79,0.3); vertical-align: middle; }
+    .field-table tr:hover td { background: rgba(82,183,136,0.07); }
+
+    .player-rank { color: var(--text-dim); font-weight: 600; width: 36px; }
+    .player-name { font-weight: 600; }
+    .player-odds {
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: rgba(45,106,79,0.4);
+      color: var(--green-bright);
+      display: inline-block;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .stat-bar-wrap { width: 90px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+    .stat-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green), var(--green-light)); }
+
+    .pick-btn {
+      background: rgba(45,106,79,0.3);
+      border: 1px solid var(--green);
+      color: var(--green-bright);
+      padding: 5px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .pick-btn:hover { background: var(--green); color: white; }
+    .pick-btn.picked { background: var(--gold); border-color: var(--gold); color: #1a1a1a; }
+
+    /* ===================== PREDICTION RESULTS ===================== */
+    .predict-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green), #1a4731);
+      border: 2px solid var(--green-light);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .predict-btn:hover { background: var(--green-light); color: #0a1a0a; border-color: var(--green-bright); }
+    .predict-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .result-card {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+      transition: border-color 0.3s;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.4s forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .result-card.winner { border-color: var(--gold); background: rgba(255,215,0,0.07); }
+    .result-card.runner-up { border-color: var(--silver); }
+    .result-card.third { border-color: var(--bronze); }
+
+    .result-pos {
+      font-size: 1.8rem;
+      font-weight: 900;
+      width: 50px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .pos-1 { color: var(--gold); }
+    .pos-2 { color: var(--silver); }
+    .pos-3 { color: var(--bronze); }
+    .pos-other { color: var(--text-dim); font-size: 1.2rem; }
+
+    .result-info { flex: 1; }
+    .result-name { font-size: 1.1rem; font-weight: 700; }
+    .result-detail { font-size: 0.82rem; color: var(--text-dim); margin-top: 3px; }
+
+    .result-score {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .result-score .score { font-size: 1.5rem; font-weight: 800; }
+    .score-under { color: var(--red); }
+    .score-even { color: var(--text-dim); }
+    .score-over { color: #888; }
+    .result-score .score-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; }
+
+    .win-prob {
+      font-size: 0.75rem;
+      color: var(--green-bright);
+      background: rgba(45,106,79,0.3);
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    /* ===================== YOUR PICK BANNER ===================== */
+    .your-pick-banner {
+      background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,215,0,0.04));
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .your-pick-banner .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; }
+    .your-pick-banner .name { font-size: 1.15rem; font-weight: 800; }
+    .pick-result-badge {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+    .badge-win { background: var(--gold); color: #1a1a1a; }
+    .badge-lose { background: rgba(255,255,255,0.1); color: var(--text-dim); }
+
+    /* ===================== TABS ===================== */
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--green); border-color: var(--green-light); color: white; }
+    .tab-btn:hover:not(.active) { border-color: var(--green-light); color: white; }
+
+    /* ===================== STATS BADGES ===================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-badge {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-badge .val { font-size: 1.5rem; font-weight: 800; color: var(--green-bright); }
+    .stat-badge .lbl { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+
+    /* ===================== SPINNER ===================== */
+    .spinner {
+      display: none;
+      width: 24px; height: 24px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+    .empty-state { text-align: center; color: var(--text-dim); padding: 30px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">⛳ George Mathison</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="scratch.html">Golf Page</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🏆 Golf Tournament Predictor</h1>
+  <p>Select a tournament, review the field, make your pick, and run the AI prediction engine.</p>
+</div>
+
+<!-- APP -->
+<div class="app-container">
+
+  <!-- LEFT: Tournament List -->
+  <div>
+    <div class="panel">
+      <h2>📅 2025 Upcoming Events</h2>
+      <div id="tournament-list"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Main Content -->
+  <div class="right-column">
+
+    <!-- Stats Summary -->
+    <div class="panel" id="tournament-summary">
+      <div class="empty-state">← Select a tournament to get started</div>
+    </div>
+
+    <!-- Field & Picks -->
+    <div class="panel" id="field-panel" class="hidden">
+      <h2 id="field-title">Field</h2>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('field')">Player Field</button>
+        <button class="tab-btn" onclick="switchTab('odds')">Odds &amp; Stats</button>
+      </div>
+
+      <div id="tab-field">
+        <table class="field-table" id="field-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>World Rank</th>
+              <th>Form</th>
+              <th>Win %</th>
+              <th>Your Pick</th>
+            </tr>
+          </thead>
+          <tbody id="field-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-odds" class="hidden">
+        <table class="field-table" id="odds-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Driving Avg</th>
+              <th>GIR %</th>
+              <th>Putts/Rnd</th>
+              <th>SG: Total</th>
+            </tr>
+          </thead>
+          <tbody id="odds-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button class="predict-btn" id="predict-btn" onclick="runPrediction()" disabled>
+          ⚡ Run Prediction Engine
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="panel hidden" id="results-panel">
+      <h2>🎯 Predicted Leaderboard</h2>
+      <div id="your-pick-result"></div>
+      <div id="results-list"></div>
+      <div style="margin-top:16px; text-align:center;">
+        <button onclick="resetPrediction()" style="background:transparent; border:1px solid var(--border); color:var(--text-dim); padding:9px 24px; border-radius:6px; cursor:pointer; font-size:0.85rem;">
+          🔄 Predict Again
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>⛳ Golf Tournament Predictor &mdash; Built by George Mathison for BYU IS 201 &nbsp;|&nbsp;
+    <a href="scratch.html">← Back to Golf Page</a>
+  </p>
+</footer>
+
+<script>
+  // ============================================================
+  // DATA
+  // ============================================================
+  const TOURNAMENTS = [
+    { id: 1, name: "The Masters Tournament",       venue: "Augusta National GC",          date: "Apr 10–13",  purse: "$20,000,000", course: "Par 72 · 7,510 yds", logo: "🌸" },
+    { id: 2, name: "Wells Fargo Championship",     venue: "Quail Hollow Club",             date: "May 8–11",   purse: "$10,000,000", course: "Par 71 · 7,461 yds", logo: "🏦" },
+    { id: 3, name: "PGA Championship",             venue: "Quail Hollow Club",             date: "May 15–18",  purse: "$17,500,000", course: "Par 71 · 7,461 yds", logo: "🏆" },
+    { id: 4, name: "Charles Schwab Challenge",     venue: "Colonial Country Club",         date: "May 22–25",  purse: "$9,000,000",  course: "Par 70 · 7,209 yds", logo: "📈" },
+    { id: 5, name: "Memorial Tournament",          venue: "Muirfield Village GC",          date: "Jun 5–8",    purse: "$20,000,000", course: "Par 72 · 7,392 yds", logo: "🎖️" },
+    { id: 6, name: "U.S. Open",                    venue: "Oakmont Country Club",          date: "Jun 12–15",  purse: "$21,500,000", course: "Par 70 · 7,255 yds", logo: "🇺🇸" },
+    { id: 7, name: "The Open Championship",        venue: "Royal Portrush GC",             date: "Jul 17–20",  purse: "$17,000,000", course: "Par 71 · 7,317 yds", logo: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
+    { id: 8, name: "FedEx St. Jude Championship",  venue: "TPC Southwind",                 date: "Aug 14–17",  purse: "$20,000,000", course: "Par 70 · 7,244 yds", logo: "💊" },
+  ];
+
+  const PLAYERS = [
+    { name: "Scottie Scheffler",   rank: 1,  form: [1,2,1,1,3], drive: 306, gir: 73, putts: 28.1, sg: 4.8 },
+    { name: "Rory McIlroy",        rank: 2,  form: [2,1,4,2,1], drive: 319, gir: 71, putts: 28.4, sg: 3.9 },
+    { name: "Xander Schauffele",   rank: 3,  form: [1,3,2,5,2], drive: 299, gir: 70, putts: 28.6, sg: 3.5 },
+    { name: "Collin Morikawa",     rank: 4,  form: [3,2,6,3,4], drive: 294, gir: 74, putts: 28.8, sg: 3.2 },
+    { name: "Viktor Hovland",      rank: 5,  form: [5,4,3,6,5], drive: 303, gir: 69, putts: 29.0, sg: 2.8 },
+    { name: "Jon Rahm",            rank: 6,  form: [4,5,5,4,3], drive: 307, gir: 68, putts: 29.1, sg: 2.6 },
+    { name: "Patrick Cantlay",     rank: 7,  form: [6,6,4,7,6], drive: 292, gir: 72, putts: 27.9, sg: 2.4 },
+    { name: "Justin Thomas",       rank: 8,  form: [7,8,7,5,7], drive: 299, gir: 67, putts: 29.3, sg: 2.0 },
+    { name: "Wyndham Clark",       rank: 9,  form: [8,7,8,9,8], drive: 315, gir: 65, putts: 29.5, sg: 1.8 },
+    { name: "Ludvig Åberg",        rank: 10, form: [9,9,9,8,9], drive: 310, gir: 66, putts: 29.4, sg: 1.6 },
+    { name: "Matt Fitzpatrick",    rank: 11, form: [10,10,10,10,10], drive: 288, gir: 71, putts: 28.7, sg: 1.4 },
+    { name: "Tony Finau",          rank: 12, form: [11,11,12,11,11], drive: 312, gir: 64, putts: 29.6, sg: 1.2 },
+  ];
+
+  // ============================================================
+  // STATE
+  // ============================================================
+  let selectedTournament = null;
+  let userPick = null;
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  (function init() {
+    const list = document.getElementById('tournament-list');
+    TOURNAMENTS.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'tournament-card';
+      card.id = 'tc-' + t.id;
+      card.innerHTML = `
+        <div class="t-name">${t.logo} ${t.name}</div>
+        <div class="t-meta">📍 ${t.venue} &nbsp;|&nbsp; 📅 ${t.date}</div>
+        <div class="t-purse">💰 ${t.purse}</div>
+      `;
+      card.onclick = () => selectTournament(t);
+      list.appendChild(card);
+    });
+  })();
+
+  // ============================================================
+  // SELECT TOURNAMENT
+  // ============================================================
+  function selectTournament(t) {
+    selectedTournament = t;
+    userPick = null;
+
+    document.querySelectorAll('.tournament-card').forEach(c => c.classList.remove('active'));
+    document.getElementById('tc-' + t.id).classList.add('active');
+
+    // Summary
+    const summary = document.getElementById('tournament-summary');
+    summary.innerHTML = `
+      <h2>${t.logo} ${t.name}</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:0;">
+        <div class="stat-badge"><div class="val">${t.date}</div><div class="lbl">Dates</div></div>
+        <div class="stat-badge"><div class="val">${t.purse}</div><div class="lbl">Purse</div></div>
+        <div class="stat-badge"><div class="val">${t.course.split('·')[0]}</div><div class="lbl">Format</div></div>
+        <div class="stat-badge"><div class="val">${t.course.split('·')[1] || '7,400 yds'}</div><div class="lbl">Yardage</div></div>
+      </div>
+    `;
+
+    // Build field
+    buildField(t);
+
+    document.getElementById('field-panel').classList.remove('hidden');
+    document.getElementById('results-panel').classList.add('hidden');
+    document.getElementById('predict-btn').disabled = true;
+    document.getElementById('field-title').textContent = `Player Field — ${t.name}`;
+
+    // Switch to field tab
+    switchTab('field');
+  }
+
+  // ============================================================
+  // BUILD FIELD
+  // ============================================================
+  function buildField(t) {
+    const tbody = document.getElementById('field-tbody');
+    const oddsTbody = document.getElementById('odds-tbody');
+    tbody.innerHTML = '';
+    oddsTbody.innerHTML = '';
+
+    // Assign win probabilities based on rank + some randomness per tournament
+    const players = PLAYERS.map(p => {
+      const base = Math.max(0.5, 28 - (p.rank - 1) * 2.1);
+      const noise = (Math.random() - 0.5) * 3;
+      return { ...p, winPct: Math.max(0.5, base + noise) };
+    });
+
+    // Normalize to ~100%
+    const total = players.reduce((s, p) => s + p.winPct, 0);
+    players.forEach(p => p.winPct = ((p.winPct / total) * 100));
+
+    // Sort by win pct
+    players.sort((a, b) => b.winPct - a.winPct);
+
+    players.forEach((p, i) => {
+      const formStr = p.form.map(f => {
+        const color = f === 1 ? '#ffd700' : f <= 3 ? '#52b788' : f <= 10 ? '#b7e4c7' : '#6c757d';
+        const label = f === 1 ? 'W' : 'T' + f;
+        return `<span style="color:${color}; font-size:0.72rem; margin-right:2px;">${label}</span>`;
+      }).join('');
+
+      const barWidth = Math.round(p.winPct * 2.5);
+
+      tbody.innerHTML += `
+        <tr>
+          <td class="player-rank">${i + 1}</td>
+          <td class="player-name">${p.name}</td>
+          <td style="color:var(--text-dim);">#${p.rank}</td>
+          <td>${formStr}</td>
+          <td>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="player-odds">${p.winPct.toFixed(1)}%</span>
+              <div class="stat-bar-wrap"><div class="stat-bar" style="width:${barWidth}%"></div></div>
+            </div>
+          </td>
+          <td>
+            <button class="pick-btn" id="pick-${i}" onclick="makePick(${i}, '${p.name}')">Pick</button>
+          </td>
+        </tr>
+      `;
+
+      oddsTbody.innerHTML += `
+        <tr>
+          <td class="player-rank">${i + 1}</td>
+          <td class="player-name">${p.name}</td>
+          <td>${p.drive} yds</td>
+          <td>${p.gir}%</td>
+          <td>${p.putts}</td>
+          <td style="color:${p.sg > 3 ? '#ffd700' : 'var(--green-bright)'}">+${p.sg}</td>
+        </tr>
+      `;
+    });
+
+    // Store sorted players for prediction
+    window._currentPlayers = players;
+  }
+
+  // ============================================================
+  // MAKE PICK
+  // ============================================================
+  function makePick(idx, name) {
+    userPick = name;
+    document.querySelectorAll('.pick-btn').forEach(btn => btn.classList.remove('picked'));
+    const btn = document.getElementById('pick-' + idx);
+    if (btn) { btn.classList.add('picked'); btn.textContent = '✓ Picked'; }
+    document.getElementById('predict-btn').disabled = false;
+  }
+
+  // ============================================================
+  // TAB SWITCH
+  // ============================================================
+  function switchTab(tab) {
+    document.getElementById('tab-field').classList.toggle('hidden', tab !== 'field');
+    document.getElementById('tab-odds').classList.toggle('hidden', tab !== 'odds');
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (i === 0 && tab === 'field') || (i === 1 && tab === 'odds'));
+    });
+  }
+
+  // ============================================================
+  // PREDICTION ENGINE
+  // ============================================================
+  function runPrediction() {
+    const btn = document.getElementById('predict-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="display:inline-block;"></div> Simulating 10,000 rounds...';
+
+    setTimeout(() => {
+      const players = window._currentPlayers;
+
+      // Monte Carlo simulation: run 10,000 tournaments
+      const wins = {};
+      players.forEach(p => wins[p.name] = 0);
+
+      for (let sim = 0; sim < 10000; sim++) {
+        // Each player gets a simulated score based on weighted probability
+        let probs = players.map(p => ({ name: p.name, prob: p.winPct + (Math.random() * 8 - 4) }));
+        probs.sort((a, b) => b.prob - a.prob);
+        wins[probs[0].name]++;
+      }
+
+      // Sort by win count
+      const ranked = players.map(p => ({
+        ...p,
+        simWins: wins[p.name],
+        simPct: (wins[p.name] / 100).toFixed(1),
+        score: simulateScore(p)
+      })).sort((a, b) => a.score - b.score);
+
+      displayResults(ranked);
+
+      btn.innerHTML = '⚡ Run Prediction Engine';
+      btn.disabled = false;
+    }, 1200);
+  }
+
+  function simulateScore(player) {
+    // Lower rank = better expected score; add randomness
+    const base = -20 + (player.rank - 1) * 1.2;
+    const noise = (Math.random() * 14) - 4;
+    return Math.round(base + noise);
+  }
+
+  // ============================================================
+  // DISPLAY RESULTS
+  // ============================================================
+  function displayResults(ranked) {
+    const panel = document.getElementById('results-panel');
+    const list = document.getElementById('results-list');
+    const pickResult = document.getElementById('your-pick-result');
+    panel.classList.remove('hidden');
+    list.innerHTML = '';
+
+    // Your pick result
+    if (userPick) {
+      const pickPos = ranked.findIndex(p => p.name === userPick) + 1;
+      const won = pickPos === 1;
+      const medal = pickPos === 1 ? '🥇' : pickPos === 2 ? '🥈' : pickPos === 3 ? '🥉' : `#${pickPos}`;
+      pickResult.innerHTML = `
+        <div class="your-pick-banner">
+          <div>
+            <div class="label">Your Pick</div>
+            <div class="name">${userPick}</div>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:3px;">Predicted to finish ${medal}</div>
+          </div>
+          <div class="pick-result-badge ${won ? 'badge-win' : 'badge-lose'}">
+            ${won ? '🏆 Winner!' : `Finished ${medal}`}
+          </div>
+        </div>
+      `;
+    } else {
+      pickResult.innerHTML = '';
+    }
+
+    // Results list (top 8)
+    ranked.slice(0, 8).forEach((p, i) => {
+      const pos = i + 1;
+      const posClass = pos === 1 ? 'winner' : pos === 2 ? 'runner-up' : pos === 3 ? 'third' : '';
+      const posNumClass = pos === 1 ? 'pos-1' : pos === 2 ? 'pos-2' : pos === 3 ? 'pos-3' : 'pos-other';
+      const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos;
+      const scoreVal = p.score;
+      const scoreClass = scoreVal < 0 ? 'score-under' : scoreVal === 0 ? 'score-even' : 'score-over';
+      const scoreText = scoreVal < 0 ? scoreVal : scoreVal === 0 ? 'E' : '+' + scoreVal;
+
+      const delay = i * 0.08;
+
+      list.innerHTML += `
+        <div class="result-card ${posClass}" style="animation-delay: ${delay}s">
+          <div class="result-pos ${posNumClass}">${medal}</div>
+          <div class="result-info">
+            <div class="result-name">${p.name}</div>
+            <div class="result-detail">World Rank #${p.rank} &nbsp;|&nbsp; ${selectedTournament.name}</div>
+            <div class="win-prob">Sim Win Rate: ${p.simPct}%</div>
+          </div>
+          <div class="result-score">
+            <div class="score ${scoreClass}">${scoreText}</div>
+            <div class="score-label">To Par</div>
+          </div>
+        </div>
+      `;
+    });
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ============================================================
+  // RESET
+  // ============================================================
+  function resetPrediction() {
+    document.getElementById('results-panel').classList.add('hidden');
+    userPick = null;
+    if (selectedTournament) selectTournament(selectedTournament);
+  }
+</script>
+</body>
+</html>
